@@ -221,6 +221,76 @@
       </p>
     </section>
 
+    <section id="trainer" class="trainer" aria-labelledby="trainer-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">МОДУЛЬ C</p>
+          <h2 id="trainer-heading">Тренажёр цифровой безопасности</h2>
+        </div>
+        <span class="status-label">
+          <span class="status-dot" aria-hidden="true"></span>
+          Обучение
+        </span>
+      </div>
+
+      <p class="moderator-description">
+        Разберите шесть ситуаций, выберите безопасное действие
+        и узнайте, на какие признаки стоит обращать внимание.
+      </p>
+
+      <div id="trainer-game">
+        <div class="form-footer">
+          <span id="trainer-progress" class="muted"></span>
+          <strong id="trainer-score">Баллы: 0</strong>
+        </div>
+
+        <div class="result-block">
+          <h3 id="trainer-title"></h3>
+          <p id="trainer-context"></p>
+          <blockquote>
+            <p id="trainer-message"></p>
+          </blockquote>
+        </div>
+
+        <div class="result-block">
+          <h4 id="trainer-question"></h4>
+          <div id="trainer-options" class="trainer-options"></div>
+        </div>
+
+        <section id="trainer-feedback" class="result-block" hidden aria-live="polite">
+          <h4>Разбор ответа</h4>
+          <p id="trainer-feedback-text"></p>
+
+          <h4>На что обратить внимание</h4>
+          <p id="trainer-explanation"></p>
+
+          <h4>Как поступить безопасно</h4>
+          <p id="trainer-recommendation"></p>
+        </section>
+
+        <div class="form-footer">
+          <span></span>
+          <button type="button" id="trainer-next" hidden>
+            Следующий сценарий
+          </button>
+        </div>
+      </div>
+
+      <section id="trainer-result" class="result-block" hidden aria-live="polite">
+        <h3 id="trainer-result-title"></h3>
+        <p id="trainer-result-text"></p>
+        <p id="trainer-result-score"></p>
+        <button type="button" id="trainer-restart" class="secondary-button">
+          Пройти ещё раз
+        </button>
+      </section>
+
+      <p class="disclaimer">
+        Сценарии учебные и не описывают реальные случаи.
+        Это подсказка, а не приговор. Возможны ошибки.
+      </p>
+    </section>
+
     <section class="about">
       <h2>Как работает Щит</h2>
       <div class="about-grid">

@@ -1,5 +1,6 @@
 import { analyze } from "./core/analyze.js";
 import { initModerator } from "./ui/moderator.js";
+import { initTrainer } from "./ui/trainer.js";
 
 const form = document.querySelector("#check-form");
 const messageInput = document.querySelector("#message");
@@ -114,3 +115,6 @@ function showError(message) {
 
 // Подключаем модуль B «Модератор».
 initModerator();
+
+// Подключаем модуль C «Тренажёр».
+initTrainer();
