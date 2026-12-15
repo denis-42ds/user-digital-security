@@ -541,3 +541,39 @@ button:disabled {
     font-size: 0.82rem;
   }
 }
+
+.trainer-options {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.trainer-option {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border-color, #344256);
+  border-radius: 0.75rem;
+  background: var(--surface, #172235);
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.trainer-option:hover:not(:disabled) {
+  border-color: var(--accent, #6ea8fe);
+}
+
+.trainer-option:disabled {
+  cursor: default;
+  opacity: 0.75;
+}
+
+.trainer-option.selected {
+  border-color: var(--accent, #6ea8fe);
+  font-weight: 600;
+}
+
+.trainer-options button:focus-visible {
+  outline: 2px solid var(--accent, #6ea8fe);
+  outline-offset: 3px;
+}
