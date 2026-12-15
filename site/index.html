@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta
+    name="description"
+    content="Щит — помощник для распознавания опасных сообщений и ссылок."
+  >
+  <title>Щит — цифровая безопасность</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="Щит — главная">
+        <span class="brand-mark" aria-hidden="true">Щ</span>
+        <span>Щит</span>
+      </a>
+      <span class="header-caption">Помощник по цифровой безопасности</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">ЦИФРОВАЯ ГИГИЕНА</p>
+      <h1>Проверь сообщение<br>перед тем, как отвечать</h1>
+      <p class="hero-description">
+        Щит помогает заметить признаки мошенничества,
+        фишинга и опасного вовлечения.
+      </p>
+    </section>
+
+    <section class="checker" aria-labelledby="checker-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">МОДУЛЬ A</p>
+          <h2 id="checker-title">Проверка сообщения</h2>
+        </div>
+        <span class="status-label">
+          <span class="status-dot" aria-hidden="true"></span>
+          Локальный анализ
+        </span>
+      </div>
+
+      <form id="check-form">
+        <label for="message">Текст сообщения или ссылка</label>
+        <textarea
+          id="message"
+          name="message"
+          rows="7"
+          maxlength="20000"
+          placeholder="Вставьте сюда подозрительное сообщение..."
+          required
+        ></textarea>
+
+        <div class="form-footer">
+          <span id="char-count" class="muted">0 / 20000</span>
+          <button type="submit" id="check-button">
+            Проверить
+          </button>
+        </div>
+      </form>
+
+      <p id="form-error" class="error-message" role="alert" hidden></p>
+
+      <section id="result" class="result" aria-live="polite" hidden>
+        <div class="result-heading">
+          <div>
+            <p class="eyebrow">РЕЗУЛЬТАТ АНАЛИЗА</p>
+            <h3 id="result-level"></h3>
+          </div>
+          <div class="score">
+            <span id="result-score">0%</span>
+            <span class="muted">оценка риска</span>
+          </div>
+        </div>
+
+        <div class="result-block">
+          <h4>Что обнаружено</h4>
+          <ul id="signals-list" class="signals-list"></ul>
+          <p id="no-signals" class="muted" hidden>
+            Явных признаков риска не обнаружено.
+          </p>
+        </div>
+
+        <div class="result-block advice-block">
+          <h4>Рекомендация</h4>
+          <p id="result-advice"></p>
+        </div>
+
+        <p id="result-truncated" class="muted" hidden>
+          Внимание: сообщение было сокращено до допустимой длины анализа.
+        </p>
+      </section>
+
+      <p class="disclaimer">
+        Это подсказка, а не приговор. Возможны ошибки.
+        Даже безопасный результат не гарантирует отсутствие угрозы.
+      </p>
+    </section>
+
+    <section class="about">
+      <h2>Как работает Щит</h2>
+      <div class="about-grid">
+        <article class="about-card">
+          <span class="about-number">01</span>
+          <h3>Анализ признаков</h3>
+          <p>Проверка текста и ссылок по локальным правилам.</p>
+        </article>
+        <article class="about-card">
+          <span class="about-number">02</span>
+          <h3>Объяснение риска</h3>
+          <p>Показываем, какие признаки повлияли на результат.</p>
+        </article>
+        <article class="about-card">
+          <span class="about-number">03</span>
+          <h3>Безопасное действие</h3>
+          <p>Предлагаем, как поступить дальше.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>Щит · MVP цифровой безопасности</span>
+      <span>Анализ выполняется в браузере</span>
+    </div>
+  </footer>
+</body>
+</html>
