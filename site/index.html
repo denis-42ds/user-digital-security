@@ -102,6 +102,125 @@
       </p>
     </section>
 
+    <section class="moderator" aria-labelledby="moderator-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">МОДУЛЬ B</p>
+          <h2 id="moderator-title">Модератор сообщений</h2>
+        </div>
+        <span class="status-label">
+          <span class="status-dot" aria-hidden="true"></span>
+          Пакетный анализ
+        </span>
+      </div>
+
+      <p class="moderator-description">
+        Вставьте несколько сообщений — каждое с новой строки.
+        Можно указать автора в формате «Автор: текст сообщения».
+      </p>
+
+      <form id="moderator-form">
+        <label for="moderator-input">Список сообщений</label>
+        <textarea
+          id="moderator-input"
+          name="messages"
+          rows="9"
+          maxlength="200000"
+          placeholder="Анна: Привет! Как дела?&#10;Неизвестный: Предлагаем лёгкий заработок...&#10;Пользователь 3: Срочно сообщите код подтверждения..."
+          required
+        ></textarea>
+
+        <div class="form-footer">
+          <span id="moderator-count" class="muted">
+            0 сообщений
+          </span>
+          <button type="submit" id="moderator-button">
+            Проверить список
+          </button>
+        </div>
+      </form>
+
+      <p id="moderator-error" class="error-message" role="alert" hidden></p>
+
+      <section id="moderator-results" class="moderator-results" hidden>
+        <div class="moderator-summary" aria-live="polite">
+          <div class="moderator-stat">
+            <span class="muted">Всего</span>
+            <strong id="moderator-total">0</strong>
+          </div>
+          <div class="moderator-stat">
+            <span class="muted">Безопасно</span>
+            <strong id="moderator-safe">0</strong>
+          </div>
+          <div class="moderator-stat">
+            <span class="muted">Подозрительно</span>
+            <strong id="moderator-suspicious">0</strong>
+          </div>
+          <div class="moderator-stat">
+            <span class="muted">Опасно</span>
+            <strong id="moderator-danger">0</strong>
+          </div>
+        </div>
+
+        <div class="moderator-controls">
+          <div>
+            <label for="moderator-filter">Фильтр</label>
+            <select id="moderator-filter">
+              <option value="all">Все сообщения</option>
+              <option value="danger">Опасные</option>
+              <option value="suspicious">Подозрительные</option>
+              <option value="safe">Безопасные</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="moderator-sort">Сортировка</label>
+            <select id="moderator-sort">
+              <option value="input">Исходный порядок</option>
+              <option value="risk-desc">Сначала высокий риск</option>
+              <option value="risk-asc">Сначала низкий риск</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="moderator-visible-count" class="muted"></p>
+
+        <div class="moderator-table-wrapper">
+          <table class="moderator-table">
+            <thead>
+              <tr>
+                <th scope="col">Автор</th>
+                <th scope="col">Уровень</th>
+                <th scope="col">Оценка</th>
+                <th scope="col">Категории и сигналы</th>
+                <th scope="col">Сообщение</th>
+              </tr>
+            </thead>
+            <tbody id="moderator-table-body"></tbody>
+          </table>
+        </div>
+
+        <div class="form-footer">
+          <span class="muted">
+            Экспортируются только подозрительные и опасные сообщения.
+          </span>
+          <button
+            type="button"
+            id="moderator-export"
+            class="secondary-button"
+            disabled
+          >
+            Скачать CSV
+          </button>
+        </div>
+      </section>
+
+      <p class="disclaimer">
+        Это подсказка, а не приговор. Возможны ошибки.
+        Анализ выполняется локально в браузере.
+      </p>
+    </section>
+
     <section class="about">
       <h2>Как работает Щит</h2>
       <div class="about-grid">

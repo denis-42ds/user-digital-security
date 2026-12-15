@@ -1,4 +1,5 @@
 import { analyze } from "./core/analyze.js";
+import { initModerator } from "./ui/moderator.js";
 
 const form = document.querySelector("#check-form");
 const messageInput = document.querySelector("#message");
@@ -110,3 +111,6 @@ function showError(message) {
   formError.textContent = message;
   formError.hidden = false;
 }
+
+// Подключаем модуль B «Модератор».
+initModerator();
