@@ -29,7 +29,7 @@ const LEVEL_CLASSES = {
 };
 
 messageInput.addEventListener("input", () => {
-  charCount.textContent = `${messageInput.value.length} / 20000`;
+  charCount.textContent = `${messageInput.value.length} / 10000`;
 });
 
 form.addEventListener("submit", (event) => {
