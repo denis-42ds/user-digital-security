@@ -2,7 +2,7 @@
 
 # Запуск тестов ядра
 test:
-	node --test tests/
+	node --test
 
 # Проверка синтаксиса всех JS-файлов
 check:
