@@ -203,3 +203,33 @@ test("проверка не изменяет исходный текст", () =>
 
   assert.equal(original, "Сообщи код из SMS.");
 });
+
+test("предложение легко заработать определяется как мошеннический признак", () => {
+  const verdict = analyze({
+    type: "text",
+    value: "Предлагаем легко заработать."
+  });
+
+  assert.equal(verdict.level, "suspicious");
+  assert.ok(verdict.categories.includes("scam"));
+  assert.ok(
+    verdict.signals.some((signal) => signal.id === "scam_easy_money")
+  );
+});
+
+test("просьба сообщить код подтверждения определяется как опасная", () => {
+  const verdict = analyze({
+    type: "text",
+    value: "Срочно сообщите код подтверждения."
+  });
+
+  assert.equal(verdict.level, "danger");
+  assert.ok(verdict.categories.includes("scam"));
+
+  const codeSignal = verdict.signals.find(
+    (signal) => signal.id === "scam_code_request"
+  );
+
+  assert.ok(codeSignal, "Должен сработать сигнал запроса кода");
+  assert.equal(codeSignal.critical, true);
+});
