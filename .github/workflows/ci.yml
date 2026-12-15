@@ -15,12 +15,20 @@ jobs:
 
     steps:
       - name: Получить исходный код
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Настроить Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
+          package-manager-cache: false
+
+      - name: Проверить наличие тестов
+        run: |
+          test -f tests/core.test.js || {
+            echo "::error::Не найден tests/core.test.js. Добавьте файл в Git."
+            exit 1
+          }
 
       - name: Проверить синтаксис JavaScript
         run: make check
