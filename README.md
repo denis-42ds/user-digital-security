@@ -151,3 +151,9 @@ unzip -l dist/shield.zip
 ## Лицензия
 
 Проект распространяется на условиях лицензии MIT. Полный текст находится в файле `LICENSE` в корне репозитория.
+
+## Итоги
+
+![Points](https://github.com/denis-42ds/user-digital-security/blob/main/assets/points.png)
+
+![Summary](https://github.com/denis-42ds/user-digital-security/blob/main/assets/summary.png)
